@@ -1,5 +1,6 @@
-# ✨ Neovim Dotfiles
-
+<h1 align="center">  
+ >_ Neovim Dotfiles
+</h1>
 <p align="center">
   <img alt="Neovim" src="https://img.shields.io/badge/Neovim-config-57A143?logo=neovim&logoColor=white">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-powered-2C2D72?logo=lua&logoColor=white">
