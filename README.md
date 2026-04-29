@@ -37,6 +37,7 @@ This config keeps things simple: a single `init.lua`, a curated plugin list, san
 - `lualine.nvim`
 - `neo-tree.nvim`
 - `nvim-web-devicons`
+- `nvim-telescope`
 
 ### Language / Editing
 - `nvim-treesitter`
@@ -114,14 +115,6 @@ A recent Neovim version plus the usual command-line tools used by your workflow:
 - a Nerd Font for icons
 
 > Note: plugin installation is handled by `lazy.nvim`, and external editor tools can be managed through Mason where applicable.
-
-## File Layout
-
-```text
-.
-├── init.lua              # Main Neovim configuration
-├── nvim_cheatsheet.md    # In-editor reference sheet
-└── README.md             # Project overview
 ```
 
 ## Philosophy

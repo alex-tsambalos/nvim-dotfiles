@@ -62,62 +62,73 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
                     vim.cmd.colorscheme("catppuccin-mocha") -- Or latte, frappe, macchiato
                 end
             },
-            {
-              'nvimdev/dashboard-nvim',
-              event = 'VimEnter',
-              config = function()
-                require('dashboard').setup {
-                    theme = 'hyper',
-                    config = {
-                          project = {
-                              enable = false,
-                            },
-                            -- Hide the Most Recent Files (MRU) section
-                            mru = {
-                              enable = false,
-                            },
-                      header = {
-                        "",
-                            " █████   █████          ████  ████                  █████   ███   █████                    ████      █████ ███",
-                            "░░███   ░░███          ░░███ ░░███                 ░░███   ░███  ░░███                    ░░███     ░░███ ░███",
-                            " ░███    ░███   ██████  ░███  ░███   ██████         ░███   ░███   ░███   ██████  ████████  ░███   ███████ ░███",
-                            " ░███████████  ███░░███ ░███  ░███  ███░░███        ░███   ░███   ░███  ███░░███░░███░░███ ░███  ███░░███ ░███",
-                            " ░███░░░░░███ ░███████  ░███  ░███ ░███ ░███        ░░███  █████  ███  ░███ ░███ ░███ ░░░  ░███ ░███ ░███ ░███",
-                            " ░███    ░███ ░███░░░   ░███  ░███ ░███ ░███         ░░░█████░█████░   ░███ ░███ ░███      ░███ ░███ ░███ ░░░ ",
-                            " █████   █████░░██████  █████ █████░░██████   ██       ░░███ ░░███     ░░██████  █████     █████░░████████ ███",
-                            "░░░░░   ░░░░░  ░░░░░░  ░░░░░ ░░░░░  ░░░░░░   ██         ░░░   ░░░       ░░░░░░  ░░░░░     ░░░░░  ░░░░░░░░ ░░░ ",
-                            "                                            ░░                                                                ",
-                            "                                                                                                              ",
-                        "",
-                  },
-                  shortcut = {
-                    { desc = '󰊳 Update', group = '@property', action = 'Lazy update', key = 'u' },
-                    {
-                      icon = ' ',
-                      icon_hl = '@variable',
-                      desc = 'Files',
-                      group = 'Label',
-                      action = 'Telescope find_files',
-                      key = 'f',
-                    },
-                    {
-                      desc = ' Apps',
-                      group = 'DiagnosticHint',
-                      action = 'Telescope app',
-                      key = 'a',
-                    },
-                    {
-                      desc = ' dotfiles',
-                      group = 'Number',
-                      action = 'Telescope dotfiles',
-                      key = 'd',
-                },
-              },
-            },
-            }
-          end,
-          dependencies = { {'nvim-tree/nvim-web-devicons'}}
-        },
+	            {
+	                "nvimdev/dashboard-nvim",
+	                event = "VimEnter",
+	                dependencies = {{"nvim-tree/nvim-web-devicons"}},
+	                config = function()
+	                    local config_dir = vim.fn.stdpath("config")
+
+	                    require("dashboard").setup(
+	                        {
+	                            theme = "hyper",
+	                            config = {
+	                                project = {
+	                                    enable = true
+	                                },
+	                                mru = {
+	                                    enable = true
+	                                },
+	                                header = {
+	                                    "",
+	                                    " █████   █████          ████  ████                  █████   ███   █████                    ████      █████ ███",
+	                                    "░░███   ░░███          ░░███ ░░███                 ░░███   ░███  ░░███                    ░░███     ░░███ ░███",
+	                                    " ░███    ░███   ██████  ░███  ░███   ██████         ░███   ░███   ░███   ██████  ████████  ░███   ███████ ░███",
+	                                    " ░███████████  ███░░███ ░███  ░███  ███░░███        ░███   ░███   ░███  ███░░███░░███░░███ ░███  ███░░███ ░███",
+	                                    " ░███░░░░░███ ░███████  ░███  ░███ ░███ ░███        ░░███  █████  ███  ░███ ░███ ░███ ░░░  ░███ ░███ ░███ ░███",
+	                                    " ░███    ░███ ░███░░░   ░███  ░███ ░███ ░███         ░░░█████░█████░   ░███ ░███ ░███      ░███ ░███ ░███ ░░░ ",
+	                                    " █████   █████░░██████  █████ █████░░██████   ██       ░░███ ░░███     ░░██████  █████     █████░░████████ ███",
+	                                    "░░░░░   ░░░░░  ░░░░░░  ░░░░░ ░░░░░  ░░░░░░   ██         ░░░   ░░░       ░░░░░░  ░░░░░     ░░░░░  ░░░░░░░░ ░░░ ",
+	                                    "                                            ░░                                                                ",
+	                                    "                                                                                                              ",
+	                                    "",
+	                                },
+	                                shortcut = {
+	                                    { desc = "󰊳 Update", group = "@property", action = "Lazy update", key = "u" },
+	                                    {
+	                                        icon = " ",
+	                                        icon_hl = "@variable",
+	                                        desc = "Files",
+	                                        group = "Label",
+	                                        action = "Telescope find_files",
+	                                        key = "f",
+	                                    },
+	                                    {
+	                                        desc = "󰈙 Commands",
+	                                        group = "DiagnosticHint",
+	                                        action = "Telescope commands",
+	                                        key = "a",
+	                                    },
+	                                    {
+	                                        desc = " dotfiles",
+	                                        group = "Number",
+	                                        action = "Telescope find_files cwd=" .. vim.fn.fnameescape(config_dir),
+	                                        key = "d",
+	                                    },
+	                                },
+	                            },
+	                        }
+	                    )
+	                end,
+	            },
+	            {
+	                "nvim-telescope/telescope.nvim",
+	                cmd = "Telescope",
+	                dependencies = {"nvim-lua/plenary.nvim"},
+	                config = function()
+	                    require("telescope").setup({})
+	                end
+	            },
         -- Swiss Army Knife for Rust
         {
             "mrcjkb/rustaceanvim",            version = "^8",
@@ -600,4 +611,3 @@ vim.opt.number = true
 vim.opt.relativenumber = false -- jumping e.g. 5j
 vim.opt.shiftwidth = 4 -- rust standard identation
 vim.opt.expandtab = true
-
