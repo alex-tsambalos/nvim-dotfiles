@@ -56,6 +56,7 @@ This config keeps things simple: a single `init.lua`, a curated plugin list, san
 
 This setup is especially friendly for Go development:
 
+- Go codelens support is expected to work with Neovim `v0.12+`
 - `gopls` is configured with extra analyses and inlay hints
 - `gofumpt`-style formatting is enabled
 - `goimports` runs automatically on save for `*.go`
@@ -107,7 +108,9 @@ On first launch, `lazy.nvim` bootstraps itself automatically and installs the co
 
 ## Recommended Requirements
 
-A recent Neovim version plus the usual command-line tools used by your workflow:
+This config targets **Neovim v0.12+**.
+
+Neovim `v0.12` is recommended because the Go setup uses modern LSP/codelens APIs required by current `go.nvim` versions. Older Neovim versions may fail when Go codelens support is enabled.
 
 - `git`
 - `go` + `gopls` for Go development
